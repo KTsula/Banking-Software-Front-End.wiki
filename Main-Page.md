@@ -205,44 +205,39 @@ Database Operations handling: Create, Read, Update, Get - These are the operatio
 
 ### a. Use Case and Sequential Model
 **Use Case 1**
-| Attribute       | Description                                                                                                                                                                                                                   |
-|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Use Case        | Access home page                                                                                                                                                                                                              |
-| Summary         | The user accesses account home page of IE bank web app and checks skull and account managemenet components                                                                                                                    |
-| Basic Flow      |  1 The user opens home page 
-2. The user clicks Skull button 
-2.1 Information about the database is loaded  
-3. The user clicks account management button 
-3.1 A request for viewing accounts is sent (Use case 2 gets triggered) |
-| Post-conditions | The user can navigate on home page                                                                                                                                                                                            |
+| Attribute       | Description                                                                                                                                                                                                                                       |
+|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case        | Access home page                                                                                                                                                                                                                                  |
+| Summary         | The user accesses account home page of IE bank web app and checks skull and account managemenet components                                                                                                                                        |
+| Basic Flow      |  1 The user opens home page<br> 2. The user clicks Skull button<br> 2.1 Information about the database is loaded<br> <br> 3. The user clicks account management button<br> 3.1 A request for viewing accounts is sent (Use case 2 gets triggered) |
+| Post-conditions | The user can navigate on home page                                                                                                                                                                                                                |
+<br>
+<br>
 **Use Case 2**
-
-| Attribute       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Use Case        | Access account through management page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Summary         | The user accesses account management page of IE bank web app to view and update account                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Basic Flow      |  1 The user views their account 
-1.1 The frontend requests access to account data from backend 
-1.2 The backend request data from database 
-1.3 The database return data to backend 
-1.4 The backend sends the data to frontend 
-1.5 The frontend displays the received data on the page  
-
-2. The user updates their account 
-2.1 The user clicks update button and inputs new name to update 
-2.2 PUT request is made 
-2.3 Backend sends this request to database 
-2.4 Database input is updated 
-2.5 New input is displayed on account management page |
-| Post-conditions | The user can view and update account information                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+<br>
+| Attribute       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|-----------------|------------------------------------------------------------------------------------------------------------------------------------
+| Use Case        | Access account through management page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Summary         | The user accesses account management page of IE bank web app to view and update account                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Basic Flow      |  1 The user views their account<br> 1.1 The frontend requests access to account data from backend<br> 1.2 The backend request data from database<br> 1.3 The database return data to backend<br> 1.4 The backend sends the data to frontend<br> 1.5 The frontend displays the received data on the page<br> <br> 2. The user updates their account<br> 2.1 The user clicks update button and inputs new name to update<br> 2.2 PUT request is made<br> 2.3 Backend sends this request to database<br> 2.4 Database input is updated<br> 2.5 New input is displayed on account management page |
+| Post-conditions | The user can view and update account information                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### b. Class Model
 
-Content for Class Model goes here.
+
+The class model offers a deeper understanding of the singular class presently employed in the application, specifically the Account class.
+The Account class has 6 attributes as listed below.
+| account_name     | String |
+|------------------|--------|
+| account_country  | String |
+| account_number   | Int    |
+| account_balance  | float  |
+| account_currency | Char   |
+| account_status   | String |
 
 ### c. Database Modelling
 
-Content for Database Modelling goes here.
+Database only stores the one class mentioned above, therefore it is extremely simple, containing only data regarding the Account class containing the same details. `account_name`, `account_country`, `account_number`, `account_balance`, `account_currency `, `account_status`,
 
 ---
 
@@ -250,6 +245,36 @@ Content for Database Modelling goes here.
 
 ### a. Test Plan
 
-Content for Test Plan goes here.
+The testing strategy being used is in line with the demands made above for the creation of the application. The purpose of the tests is to guarantee the quality and dependability of the new features created for the application. Unit tests and functional tests were the two main testing strategies used on this project. While functional tests refer to our ability to test based on the various routes that our system offers, making sure that they correctly execute and return the corresponding codes, unit tests refer to our ability to test the various properties inside of our Account class. The tests run automatically upon run of the backend workflow to ensure that everything runs accordingly. The workflow doesn't complete successfully unless all the tests pass with success.
+
+#### New tests
+- Functional
+ - Retrieving an account by ID (check for success message in response)
+  - Steps
+   - GIVEN a Flask application
+   - WHEN the '/accounts' page is requested (GET)
+   - THEN check the response is valid
+ - Deleting account (check for success message in response)
+  - Steps
+   - GIVEN a Flask application
+   - WHEN the '/accounts' page posted to delete (DELETE)
+   - THEN check the response is valid
+ - Update account (check for success message in response)
+  - Steps
+   - GIVEN a Flask application
+   - WHEN the '/accounts' page is posted to (PUT) with an name
+   - THEN check the response is valid
+
+- Unit
+ - Representation test (checks the string representation of an account object, often useful for debugging purposes)
+  - Steps
+   - GIVEN a Account model
+   - WHEN a new Account is created
+   - THEN check the __repr__ method is defined correctly
+ - Account deactivation test (checks that account actually gets deactivated upon changing that attribute)
+  - Steps
+   - GIVEN a Account model
+   - WHEN a new Account is created
+   - THEN check the __deactivate__ method is defined correctly
 
 ---
