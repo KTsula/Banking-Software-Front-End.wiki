@@ -90,7 +90,7 @@
 ### Policy and Regulation
 
 - The project must comply with all relevant policies and regulations governing data privacy, security, and other legal considerations.
-
+---
 ## 3. General System Description
 
 ### a. System
@@ -187,7 +187,6 @@ Database Operations handling: Create, Read, Update, Get - These are the operatio
 6. **Testing Interface (Pytest):**
    - This interface facilitates unit testing and ensures that the code meets specified criteria. It includes test cases, fixtures, and assertions to validate the functionality of the application.
 
-
 ---
 
 ## 6. Non-functional Requirements
@@ -205,8 +204,37 @@ Database Operations handling: Create, Read, Update, Get - These are the operatio
 ## 7. Software Modelling
 
 ### a. Use Case and Sequential Model
+**Use Case 1**
+| Attribute       | Description                                                                                                                                                                                                                   |
+|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case        | Access home page                                                                                                                                                                                                              |
+| Summary         | The user accesses account home page of IE bank web app and checks skull and account managemenet components                                                                                                                    |
+| Basic Flow      |  1 The user opens home page 
+2. The user clicks Skull button 
+2.1 Information about the database is loaded  
+3. The user clicks account management button 
+3.1 A request for viewing accounts is sent (Use case 2 gets triggered) |
+| Post-conditions | The user can navigate on home page                                                                                                                                                                                            |
+**Use Case 2**
 
-Content for Use Case and Sequential Model goes here.
+| Attribute       | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case        | Access account through management page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Summary         | The user accesses account management page of IE bank web app to view and update account                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Basic Flow      |  1 The user views their account 
+1.1 The frontend requests access to account data from backend 
+1.2 The backend request data from database 
+1.3 The database return data to backend 
+1.4 The backend sends the data to frontend 
+1.5 The frontend displays the received data on the page  
+
+2. The user updates their account 
+2.1 The user clicks update button and inputs new name to update 
+2.2 PUT request is made 
+2.3 Backend sends this request to database 
+2.4 Database input is updated 
+2.5 New input is displayed on account management page |
+| Post-conditions | The user can view and update account information                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ### b. Class Model
 
