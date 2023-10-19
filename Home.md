@@ -23,7 +23,7 @@
 ### Product Description
 
 - **Why is the software being developed?**
-    - The development of the software was due to enhance IE Bank Corp's account management system. The current version lacks a few key features needed for a smoother, user-friendly banking experience. This development project is all about filling those gaps and ensuring the system can grow in the future.
+    - The development of the software is due to enhance IE Bank Corp's account management system. The current version lacks a few key features needed for a smoother, user-friendly banking experience. This development project is all about filling those gaps and ensuring the system can grow in the future.
 
 - **Key Features and Capabilities**
    - **Command Support:**
@@ -38,7 +38,7 @@
     - The project includes the addition of a country field to the account, providing more comprehensive user information.
 
   - **User Acceptance Testing (UAT) Environment:**
-    - The software now supports a dedicated testing environment replicating the production environment. This allows for thorough testing of new features before they are deployed to production.
+    - The software supports a dedicated testing environment replicating the production environment. This allows for thorough testing of new features before they are deployed to production.
 
   - **Application Monitoring with Azure App Monitor:**
     - The backend includes support for application monitoring using Azure App Monitor. 
